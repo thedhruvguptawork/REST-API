@@ -4,7 +4,16 @@ const port = 3000;
 const fs=require('fs');
 const users=require('./MOCK_DATA.json');
 app.use(express.urlencoded({extended:false}));
-
+app.use((req,res,next)=>{
+    console.log("Hello from 1");
+    req.myusername="dhruv.dev";
+    next();
+});
+app.use((req,res,next)=>{
+    console.log("Hello from 2");
+    return res.end(`Hello there i m middleware 2 ${req.myusername}`);
+    next();
+});
 app
 .route("/api/users/:id")
 .get((req,res)=>{ const id=Number(req.params.id);
